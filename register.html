@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MONE · Crear cuenta</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f7a3a">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="busyBar" class="busy" style="display:none;">
+    <div class="spinner"></div>
+    <div id="busyText">Cargando…</div>
+  </div>
+
+  <div class="shell">
+    <div class="header">
+      <div class="brand">
+        <img src="logo.png" alt="MONE">
+        <div>
+          <div class="title">MONE</div>
+          <div class="sub">Crear cuenta</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn link" href="index.html" style="text-decoration:none;">Ya tengo cuenta</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1 class="h1">Crear cuenta</h1>
+      <p class="p muted">Muy fácil. Luego entrar es solo tu nombre.</p>
+
+      <label class="label">Tu nombre</label>
+      <input id="regName" class="input" placeholder="Ej. Carmen" autocomplete="name"/>
+
+      <label class="label">Perfil</label>
+      <div class="tilegrid">
+        <button class="tile selected" type="button" data-role="acompañado" onclick="pickRole('acompañado')">
+          <div class="ico">🧑‍🦳</div><div class="txt">Acompañado</div>
+        </button>
+        <button class="tile" type="button" data-role="acompañante" onclick="pickRole('acompañante')">
+          <div class="ico">🤝</div><div class="txt">Acompañante</div>
+        </button>
+      </div>
+
+      <select id="regRole" class="input" style="display:none;">
+        <option value="acompañado" selected>acompañado</option>
+        <option value="acompañante">acompañante</option>
+      </select>
+
+      <label class="label">Zona (València centre)</label>
+      <select id="regZone" class="input">
+        <optgroup label="Ciutat Vella">
+          <option value="El Carme">El Carme</option>
+          <option value="La Seu">La Seu</option>
+          <option value="El Mercat">El Mercat</option>
+          <option value="Sant Francesc">Sant Francesc</option>
+        </optgroup>
+
+        <optgroup label="L'Eixample">
+          <option value="Russafa (Ruzafa)">Russafa (Ruzafa)</option>
+          <option value="Gran Via">Gran Via</option>
+          <option value="Pla del Remei">Pla del Remei</option>
+        </optgroup>
+
+        <optgroup label="Extramurs">
+          <option value="La Petxina">La Petxina</option>
+          <option value="Arrancapins">Arrancapins</option>
+          <option value="El Botanic">El Botànic</option>
+        </optgroup>
+
+        <optgroup label="El Pla del Real">
+          <option value="Exposicio">Exposició</option>
+          <option value="Mestalla">Mestalla</option>
+          <option value="Jaume Roig">Jaume Roig</option>
+        </optgroup>
+
+        <optgroup label="Céntricos cercanos">
+          <option value="Trinitat">Trinitat</option>
+          <option value="Benimaclet">Benimaclet</option>
+          <option value="Aiora">Aiora</option>
+          <option value="Penya-roja">Penya-roja</option>
+        </optgroup>
+      </select>
+
+      <div class="actions">
+        <button class="btn primary" onclick="moneRegister()">Crear cuenta</button>
+        <a class="btn ghost" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center;">Volver</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function pickRole(r){
+      document.getElementById("regRole").value = r;
+      document.querySelectorAll(".tile").forEach(t=>{
+        t.classList.toggle("selected", t.getAttribute("data-role")===r);
+      });
+    }
+  </script>
+</body>
+</html>
